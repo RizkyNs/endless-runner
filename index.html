@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1426">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Pixel Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="320" height="180" aria-label="Pixel Runner"></canvas>
+
+    <button id="muteBtn" class="icon-btn" type="button" aria-label="Matikan atau nyalakan suara">♪</button>
+    <button id="slideBtn" class="slide-btn" type="button" aria-label="Slide">
+      <span class="arrow">▼</span><span class="label">SLIDE</span>
+    </button>
+
+    <div id="overlay" class="overlay">
+      <div class="panel" id="menuPanel">
+        <div class="title">PIXEL<br><span>RUNNER</span></div>
+        <p class="tagline">LARI &bull; LOMPAT &bull; SELAMAT</p>
+        <div class="best-box">BEST <b id="menuBest">0</b></div>
+        <button id="playBtn" class="btn" type="button">MULAI</button>
+        <p class="hint">TAP = LOMPAT (2&times;) &nbsp;|&nbsp; GESER BAWAH = SLIDE</p>
+        <p class="hint desktop">SPASI / &uarr; = LOMPAT &nbsp;|&nbsp; &darr; = SLIDE &nbsp;|&nbsp; P = JEDA</p>
+      </div>
+
+      <div class="panel hidden" id="overPanel">
+        <div class="over-title">GAME OVER</div>
+        <div id="newRecord" class="record hidden">&#9733; REKOR BARU! &#9733;</div>
+        <div class="stats">
+          <div>SKOR<b id="finalScore">0</b></div>
+          <div>TERBAIK<b id="finalBest">0</b></div>
+          <div>KOIN<b id="finalCoins">0</b></div>
+        </div>
+        <button id="retryBtn" class="btn" type="button">MAIN LAGI</button>
+        <button id="overMenuBtn" class="btn secondary" type="button">MENU</button>
+      </div>
+
+      <div class="panel hidden" id="pausePanel">
+        <div class="over-title">JEDA</div>
+        <button id="resumeBtn" class="btn" type="button">LANJUT</button>
+        <button id="pauseMenuBtn" class="btn secondary" type="button">MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
