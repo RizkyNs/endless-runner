@@ -20,7 +20,10 @@ Game endless runner arcade bergaya pixel art/retro untuk browser (HTML5, tanpa f
 | Lompat / double jump | Tap layar | `Spasi` / `↑` / `W` |
 | Slide (melewati burung tinggi) | Geser ke bawah, atau tahan tombol `▼ SLIDE` | `↓` / `S` |
 | Jeda | — | `P` / `Esc` |
+| Layar penuh | Tombol `⛶` di kanan atas | — |
 | Suara | Tombol `♪` | `M` |
+
+> Catatan: fullscreen memerlukan halaman yang dibuka lewat HTTPS (seperti Vercel) atau localhost. Browser bisa menolak fullscreen jika tidak dipicu langsung oleh ketukan pengguna.
 
 ## Aturan singkat
 

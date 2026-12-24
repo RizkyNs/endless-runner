@@ -11,6 +11,7 @@
     pause: document.getElementById('pausePanel')
   };
   var muteBtn = document.getElementById('muteBtn');
+  var fullscreenBtn = document.getElementById('fullscreenBtn');
   var slideBtn = document.getElementById('slideBtn');
 
   var LOGICAL_W = 176;
@@ -73,6 +74,37 @@
     muteBtn.textContent = m ? '✕' : '♪';
     muteBtn.classList.toggle('muted', m);
     muteBtn.setAttribute('aria-pressed', m ? 'true' : 'false');
+  }
+
+  function isFullscreen() {
+    return document.fullscreenElement === stage || document.webkitFullscreenElement === stage;
+  }
+
+  function syncFullscreen() {
+    var active = isFullscreen();
+    fullscreenBtn.textContent = active ? '×' : '⛶';
+    fullscreenBtn.setAttribute('aria-label', active ? 'Keluar dari layar penuh' : 'Aktifkan layar penuh');
+    fullscreenBtn.setAttribute('title', active ? 'Keluar dari layar penuh' : 'Layar penuh');
+    resize();
+  }
+
+  function toggleFullscreen() {
+    var request = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    var result;
+
+    try {
+      if (isFullscreen()) {
+        if (exit) result = exit.call(document);
+      } else if (request) {
+        result = request.call(stage);
+      }
+    } catch (e) {
+      // Fullscreen bisa ditolak browser; game tetap dapat dimainkan normal.
+    }
+
+    if (result && typeof result.catch === 'function') result.catch(function () {});
+    syncFullscreen();
   }
 
   function showPanel(name) {
@@ -309,6 +341,12 @@
     syncMute();
   });
 
+  fullscreenBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+    toggleFullscreen();
+  });
+
   document.getElementById('playBtn').addEventListener('click', startGame);
   document.getElementById('retryBtn').addEventListener('click', startGame);
   document.getElementById('resumeBtn').addEventListener('click', resumeGame);
@@ -345,10 +383,13 @@
     if (state === 'PLAYING') pauseGame();
   });
   window.addEventListener('resize', resize);
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  document.addEventListener('webkitfullscreenchange', syncFullscreen);
 
   // --- Init ---
   resize();
   syncMute();
+  syncFullscreen();
   document.getElementById('menuBest').textContent = pad(bestScore, 5);
   showPanel('menu');
   requestAnimationFrame(frame);
