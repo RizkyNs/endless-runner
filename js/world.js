@@ -35,9 +35,11 @@
   ];
 
   var REF_W = 224;
-  var BASE_SPEED = 72;   // kecepatan virtual awal
-  var MAX_EXTRA = 78;    // tambahan kecepatan maksimum
-  var RAMP = 0.013;      // seberapa cepat kecepatan naik
+  var BASE_SPEED = 82;   // kecepatan virtual awal
+  var MAX_EXTRA = 125;   // tambahan kecepatan maksimum
+  var RAMP = 0.024;      // akselerasi terasa lebih cepat, cap tercapai lebih awal
+  var COIN_BASE_SPEED = 72; // acuan formasi koin yang sebelumnya terasa pas
+  var COIN_MAX_SPEED = 150;
   var GAP_MIN = 105;     // jarak minimum antar grup rintangan (virtual)
   var GAP_FACTOR = 1.0;  // jarak ikut kecepatan
   var GAP_RANDOM = 60;
@@ -210,11 +212,13 @@
   World.prototype.spawnGroup = function () {
     var x = this.nextSpawnX;
     var vs = this.virtualSpeed();
-    var stretch = vs / BASE_SPEED; // formasi koin melebar mengikuti kecepatan & jarak lompat
+    // Kecepatan game naik, tapi rentang formasi koin tetap memakai tuning lama.
+    var coinSpeed = COIN_BASE_SPEED + ((vs - BASE_SPEED) / MAX_EXTRA) * (COIN_MAX_SPEED - COIN_BASE_SPEED);
+    var stretch = coinSpeed / COIN_BASE_SPEED;
     var gap = (Math.max(GAP_MIN, vs * GAP_FACTOR) + rand(0, GAP_RANDOM)) * this.scaleK;
     var roll = Math.random();
     var groupW = 30;
-    var arcCount = vs > 150 ? 5 : 3;
+    var arcCount = coinSpeed > 150 ? 5 : 3;
     var rowSpacing = Math.round(10 * stretch);
 
     if (roll < 0.12 && vs > 115) {
@@ -222,7 +226,7 @@
       var pitW = Math.round(Math.min(38, 24 + vs * 0.06) * this.scaleK);
       var pit = this.addObstacle('pit', x, pitW);
       groupW = pit.w;
-      this.spawnArc(x + pit.w / 2, vs > 150 ? 7 : 5, pit.w + Math.round(28 * stretch), 24, false);
+      this.spawnArc(x + pit.w / 2, coinSpeed > 150 ? 7 : 5, pit.w + Math.round(28 * stretch), 24, false);
     } else if (roll < 0.28) {
       // Burung rendah (lompat) + busur koin di atasnya
       this.addObstacle('birdLow', x);
@@ -231,8 +235,8 @@
       // Burung tinggi (slide) + koin rendah tepat di bawahnya
       this.addObstacle('birdHigh', x);
       groupW = 16;
-      this.spawnRow(x + 8, vs > 150 ? 5 : 3, rowSpacing, 7);
-    } else if (roll < 0.56 && vs > 140) {
+      this.spawnRow(x + 8, coinSpeed > 150 ? 5 : 3, rowSpacing, 7);
+    } else if (roll < 0.56 && coinSpeed > 140) {
       // Dua kaktus berdekatan + busur di antaranya
       var step = Math.round(26 * this.scaleK);
       this.addObstacle('cactusShort', x);
@@ -242,7 +246,7 @@
         Math.round((step + 24) * (1 + (stretch - 1) * 0.35)), 24, false);
     } else if (roll < 0.68) {
       // Baris koin datar di sela rintangan
-      var rowCount = vs > 150 ? 7 : 5;
+      var rowCount = coinSpeed > 150 ? 7 : 5;
       var rowW = (rowCount - 1) * rowSpacing;
       this.spawnRow(x + rowW / 2 + 6, rowCount, rowSpacing, 13);
       groupW = rowW + 12;

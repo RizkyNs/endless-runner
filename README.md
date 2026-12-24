@@ -19,7 +19,7 @@ Game endless runner arcade bergaya pixel art/retro untuk browser (HTML5, tanpa f
 |---|---|---|
 | Lompat / double jump | Tap layar | `Spasi` / `↑` / `W` |
 | Slide (melewati burung tinggi) | Geser ke bawah, atau tahan tombol `▼ SLIDE` | `↓` / `S` |
-| Jeda | — | `P` / `Esc` |
+| Jeda / lanjut | Tombol `Ⅱ` di kanan atas | `P` / `Esc` |
 | Layar penuh | Tombol `⛶` di kanan atas | — |
 | Suara | Tombol `♪` | `M` |
 

@@ -12,6 +12,7 @@
   };
   var muteBtn = document.getElementById('muteBtn');
   var fullscreenBtn = document.getElementById('fullscreenBtn');
+  var pauseBtn = document.getElementById('pauseBtn');
   var slideBtn = document.getElementById('slideBtn');
 
   var LOGICAL_W = 176;
@@ -339,6 +340,12 @@
     PR.audio.unlock();
     PR.audio.toggleMute();
     syncMute();
+  });
+
+  pauseBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    e.preventDefault();
+    pauseGame();
   });
 
   fullscreenBtn.addEventListener('click', function (e) {

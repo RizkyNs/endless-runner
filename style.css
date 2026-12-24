@@ -67,6 +67,16 @@ html, body {
   font-size: 23px;
 }
 
+.pause-btn {
+  top: calc(108px + env(safe-area-inset-top));
+  display: none;
+  font-size: 18px;
+}
+
+body.playing .pause-btn {
+  display: block;
+}
+
 #stage:fullscreen,
 #stage:-webkit-full-screen {
   width: 100vw;
